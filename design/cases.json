@@ -1,0 +1,314 @@
+{
+  "format": 1,
+  "signal": {
+    "firstMasks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "maraAfterBlackout": [
+      5,
+      5,
+      5,
+      5,
+      2,
+      5,
+      5
+    ],
+    "skylight": "firstMasks"
+  },
+  "laws": [
+    {
+      "field": "dusk",
+      "variants": [
+        "fixed_dusk",
+        "held_dusk"
+      ],
+      "heaven": "Chronos",
+      "name": "Refrain"
+    },
+    {
+      "field": "channel",
+      "variants": [
+        "one_channel",
+        "split_channel"
+      ],
+      "heaven": "Moirai",
+      "name": "Arrow"
+    },
+    {
+      "field": "station",
+      "variants": [
+        "born_station",
+        "chosen_station"
+      ],
+      "heaven": "Eidolon",
+      "name": "Mirror"
+    },
+    {
+      "field": "grain",
+      "variants": [
+        "sealed_grain",
+        "shared_grain"
+      ],
+      "heaven": "Mammon",
+      "name": "Weight"
+    },
+    {
+      "field": "verdict",
+      "variants": [
+        "return_blow",
+        "verify_signal"
+      ],
+      "heaven": "Polemos",
+      "name": "Reprisal"
+    },
+    {
+      "field": "memory",
+      "variants": [
+        "blank_slate",
+        "carried_lesson"
+      ],
+      "heaven": "Lethe",
+      "name": "Veil"
+    },
+    {
+      "field": "key",
+      "variants": [
+        "sole_key",
+        "shared_key"
+      ],
+      "heaven": "Aion",
+      "name": "Architect"
+    }
+  ],
+  "endings": {
+    "open": [
+      "gnosis",
+      "final_heresy"
+    ],
+    "stay": [
+      "benevolent_demiurge",
+      "reconciliation",
+      "infinite_experiment"
+    ],
+    "give_up": [
+      "kingdom_of_one",
+      "empty_throne"
+    ]
+  },
+  "crownBase": {
+    "scarcity": "lean",
+    "extraMinute": true,
+    "station": "chosen_station",
+    "grain": "shared_grain",
+    "verdict": "verify_signal",
+    "orders": "PSSHPSSS"
+  },
+  "crownCases": [
+    {
+      "id": "corrected",
+      "change": {},
+      "expect": {
+        "opponent": "SSHSSSSS",
+        "stock": [
+          1,
+          0
+        ],
+        "reserve": 3,
+        "trust": [
+          2,
+          2
+        ],
+        "shortfalls": [
+          0,
+          0
+        ],
+        "sealsKept": 2,
+        "sealsBroken": 0,
+        "reprisals": 1,
+        "forgiveness": 0,
+        "ledgerOpen": true,
+        "flagCorrected": true,
+        "taughtPolicy": {
+          "first": "S",
+          "afterShare": "S",
+          "afterHoard": "H"
+        }
+      },
+      "at": {
+        "4": {
+          "stock": [
+            1,
+            2
+          ],
+          "reserve": 0,
+          "trust": [
+            2,
+            1
+          ]
+        },
+        "5": {
+          "stock": [
+            2,
+            1
+          ],
+          "pledged": [
+            false,
+            true
+          ],
+          "reports": [
+            "H",
+            "S"
+          ]
+        },
+        "6": {
+          "opponent": "S",
+          "teachingSeason": 3
+        }
+      }
+    },
+    {
+      "id": "retaliation",
+      "change": {
+        "verdict": "return_blow"
+      },
+      "expect": {
+        "opponent": "SSHSSHSS",
+        "reserve": 2,
+        "forgiveness": 1,
+        "flagCorrected": false
+      },
+      "at": {
+        "6": {
+          "opponent": "H",
+          "teachingSeason": 4,
+          "seized": 1
+        }
+      }
+    },
+    {
+      "id": "authentic",
+      "change": {
+        "extraMinute": false
+      },
+      "expect": {
+        "opponent": "SSHSSSSS",
+        "reserve": 3,
+        "flagCorrected": false
+      }
+    },
+    {
+      "id": "same-response",
+      "change": {
+        "orders": "SSSSSSSS"
+      },
+      "expect": {
+        "opponent": "SSHSSSSS",
+        "shortfalls": [
+          1,
+          0
+        ],
+        "flagCorrected": true
+      }
+    },
+    {
+      "id": "same-response-other-verdict",
+      "change": {
+        "orders": "SSSSSSSS",
+        "verdict": "return_blow"
+      },
+      "expect": {
+        "opponent": "SSHSSSSS",
+        "reserve": 2,
+        "flagCorrected": false
+      }
+    },
+    {
+      "id": "baker",
+      "change": {
+        "orders": "SSSSSSSS",
+        "scarcity": "plenty"
+      },
+      "expect": {
+        "shortfalls": [
+          0,
+          0
+        ],
+        "sealsKept": 0,
+        "sealsBroken": 0,
+        "reserve": 5
+      }
+    },
+    {
+      "id": "broken",
+      "change": {
+        "orders": "PHSSPHSS"
+      },
+      "expect": {
+        "sealsBroken": 2,
+        "stock": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "empty",
+      "change": {
+        "orders": "HHHHHHHH"
+      },
+      "expect": {
+        "shortfalls": [
+          4,
+          7
+        ],
+        "stock": [
+          0,
+          0
+        ],
+        "reserve": 0
+      }
+    },
+    {
+      "id": "last-season-pledge",
+      "change": {
+        "orders": "SSSPSSSS"
+      },
+      "illegal": true
+    },
+    {
+      "id": "repeat-pledge",
+      "change": {
+        "orders": "PPSSSSSS"
+      },
+      "illegal": true
+    },
+    {
+      "id": "nothing-to-seize",
+      "change": {
+        "orders": "SSSSSHSS",
+        "verdict": "return_blow"
+      },
+      "at": {
+        "6": {
+          "seized": 0,
+          "gates": [
+            "S",
+            "H"
+          ]
+        }
+      }
+    }
+  ],
+  "census": {
+    "legal": 40776,
+    "policies": 8,
+    "viableWorlds": 32,
+    "worlds": 32
+  }
+}
